@@ -1,0 +1,71 @@
+---
+title: "Taking the SBTI 人格测试 — a step-by-step guide"
+description: "Learn how to open the test, answer all 30+ questions including the drink gate, submit your responses, and read your personality type result."
+---
+
+The SBTI 人格测试 is a single-page web application. Everything happens in one browser tab — no account, no data submission, no installation required. All scoring runs locally in the browser the moment you click submit.
+
+## Opening the test
+
+Visit [https://sbti.unun.dev](https://sbti.unun.dev) and click **开始测试** (Start the test). You will be taken directly to the question screen.
+
+<Note>
+  The site may be inaccessible from certain networks. If the page does not load, you can also view the archived source at [github.com/UnluckyNinja/SBTI-test](https://github.com/UnluckyNinja/SBTI-test) and open `index.html` directly in a browser — it works fully offline.
+</Note>
+
+## Answering the questions
+
+<Steps>
+  <Step title="Track your progress">
+    A progress bar and a counter (e.g., `7 / 31`) appear at the top of the question screen. Both update immediately each time you select an answer. Dimension labels are hidden during the test — you will only see the question number badge so that your answers remain unbiased.
+  </Step>
+  <Step title="Select one option per question">
+    Each question presents three radio-button options labelled A, B, and C. You must pick exactly one. There is no neutral "skip" option. You can change your answer at any time before submitting — clicking a different option replaces the previous selection.
+  </Step>
+  <Step title="Answer the drink gate question">
+    At a random position among the 30 regular questions, a special hobby question appears: **您平时有什么爱好？** (What hobbies do you have?). It has four options: everyday activities, artistic hobbies, **饮酒** (drinking alcohol), and fitness. This question does not count toward any dimension score.
+
+    <Tip>
+      If you select **饮酒**, a follow-up question appears immediately below: **您对饮酒的态度是？** (What is your attitude toward drinking?). You must answer it before you can submit. If you change the hobby answer to anything other than 饮酒, the follow-up disappears and any answer you gave it is discarded.
+    </Tip>
+  </Step>
+  <Step title="Submit when all questions are answered">
+    The **提交并查看结果** (Submit and view result) button is disabled until every visible question has an answer selected. Once the counter reaches the total, the button becomes active. Click it to calculate and display your result.
+  </Step>
+</Steps>
+
+## The drink gate in detail
+
+The drink gate is a two-stage conditional branch:
+
+<CardGroup cols={2}>
+  <Card title="Stage 1 — hobby question" icon="circle-question">
+    **您平时有什么爱好？**
+
+    Inserted at a random position. Selecting any option other than 饮酒 ends the branch; the test proceeds normally and the DRUNK type cannot be activated.
+  </Card>
+  <Card title="Stage 2 — follow-up (conditional)" icon="wine-glass">
+    **您对饮酒的态度是？**
+
+    Only visible when 饮酒 was selected in stage 1. Choosing option B — "I fill a thermos with baijiu and drink it like water" — activates the DRUNK hidden type override. Option A does not activate it.
+  </Card>
+</CardGroup>
+
+## Reading your result
+
+After submission, the result screen displays the following sections:
+
+| Section | What it shows |
+|---|---|
+| Type poster | An illustration for your matched type |
+| Type name | Code (e.g., `CTRL`) and Chinese name (e.g., 拿捏者) |
+| Match badge | Similarity percentage and exact-match dimension count |
+| Description | A detailed write-up of the personality type |
+| 十五维度评分 | Your level (L / M / H) and raw score for each of the 15 dimensions, with a short explanation |
+| 友情提示 | A disclaimer reminding you the test is for entertainment only |
+
+<Note>
+  If your best-matching normal type has a similarity below 60%, the system assigns you the **HHHH 傻乐者** fallback type instead. If the drink gate follow-up was triggered with answer B, you receive the **DRUNK 酒鬼** hidden type regardless of your dimension scores. See [Scoring](/scoring) for the full algorithm.
+</Note>
+
+You can click **重新测试** to restart with a freshly shuffled question order, or **回到首页** to return to the landing page.

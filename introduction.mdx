@@ -1,0 +1,63 @@
+---
+title: "SBTI 人格测试: What It Is and What It's Not"
+description: "SBTI is a humorous Chinese-language personality test with 27 types and 15 dimensions. Learn its origins, how it differs from MBTI, and what to expect."
+---
+
+SBTI 人格测试 (SBTI Personality Test) is a browser-based personality test built by Bilibili creator @蛆肉儿串儿. It classifies you into one of 27 personality types — each with a punchy code name and a Chinese nickname — using 15 psychological dimensions. It is purely for entertainment. It is not a clinical tool, a diagnostic instrument, a hiring screen, or a substitute for professional psychological assessment.
+
+<Note>
+  The author's own disclaimer: "本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。" (This test is for entertainment only — don't use it as a diagnosis, for job interviews, matchmaking, breakups, exorcisms, fortune-telling, or a life verdict.)
+</Note>
+
+## Origin story
+
+SBTI started as a personal project. The author, a self-described SHIT（愤世者）personality who also describes herself as "绝世大美女," originally created the test to convince a friend who drinks heavily to stop. The "drink gate" question — which can unlock the DRUNK（酒鬼）hidden type — is a direct artifact of that original motivation.
+
+The project was first published on Bilibili. A mirror at [sbti.unun.dev](https://sbti.unun.dev) was later set up by GitHub user UnluckyNinja, with the original author's recognition. The mirror's source is archived at [github.com/UnluckyNinja/SBTI-test](https://github.com/UnluckyNinja/SBTI-test).
+
+## How SBTI differs from MBTI
+
+MBTI categorizes people along four binary dichotomies (E/I, S/N, T/F, J/P), producing 16 possible types with neutral-sounding labels. SBTI takes a different approach on every axis.
+
+<CardGroup cols={2}>
+  <Card title="27 personality types" icon="users" href="/types/overview">
+    SBTI produces 27 types, including two special cases (DRUNK and HHHH) that are triggered by specific answer patterns rather than dimension scores.
+  </Card>
+  <Card title="15 psychological dimensions" icon="chart-bar" href="/dimensions">
+    Instead of 4 binary axes, SBTI scores you across 15 dimensions grouped into 5 models: Self, Emotional, Attitude, Action Drive, and Social.
+  </Card>
+  <Card title="Humorous, irreverent names" icon="face-laugh" href="/types/overview">
+    Types have names like CTRL（拿捏者）, SHIT（愤世者）, DEAD（死者）, SEXY（尤物）, and DRUNK（酒鬼）— deliberately funny and sometimes self-deprecating rather than neutral.
+  </Card>
+  <Card title="Three-level scoring" icon="sliders" href="/scoring">
+    Each dimension scores L (low), M (medium), or H (high) rather than a binary value. This creates a 15-character pattern vector used to match you to the closest type.
+  </Card>
+</CardGroup>
+
+## What SBTI is not
+
+- **Not a medical or psychological tool.** The author explicitly notes that the test's descriptions of some types are "模糊或完全不准" (vague or completely inaccurate). It was made for fun, not clinical accuracy.
+- **Not a career or relationship guide.** Results should not be used for hiring decisions, compatibility assessments, or any consequential judgment.
+- **Not affiliated with official MBTI or Myers-Briggs.** SBTI is an independent, fan-made project with no formal psychological foundation.
+
+## How the app works
+
+SBTI is a single HTML file. Everything runs in your browser — there is no backend, no account, no data sent anywhere. You visit the page, answer the questions, and the result is computed locally using JavaScript. Closing the tab loses your result.
+
+<Info>
+  Because it is a single-page app with no server, your answers are never stored or transmitted. Privacy is inherent to the architecture.
+</Info>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="How it works" icon="gears" href="/how-it-works">
+    Understand the 5 psychological models, the 15 dimensions, and how your answer pattern maps to a type.
+  </Card>
+  <Card title="Taking the test" icon="play" href="/taking-the-test">
+    A step-by-step walkthrough of the test flow, including the special drink gate question.
+  </Card>
+  <Card title="All 27 types" icon="list" href="/types/overview">
+    Browse every personality type with its code, Chinese name, and key traits.
+  </Card>
+</CardGroup>

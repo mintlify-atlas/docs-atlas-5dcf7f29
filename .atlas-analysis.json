@@ -1,0 +1,82 @@
+{
+  "projectType": "saas",
+  "projectName": "SBTI 人格测试",
+  "projectDescription": "A humorous, Chinese-language personality test web app featuring 27 unique personality types derived from 15 dimensions across 4 psychological models, offered as a fun alternative to MBTI.",
+  "theme": "almond",
+  "primaryColor": "#4d6a53",
+  "lightColor": "#6c8d71",
+  "darkColor": "#2e4233",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "The Test",
+            "pages": [
+              "taking-the-test",
+              "dimensions",
+              "scoring"
+            ]
+          },
+          {
+            "group": "Personality Types",
+            "pages": [
+              "types/overview",
+              "types/high-performers",
+              "types/social-types",
+              "types/introspective-types",
+              "types/hidden-types"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Technical Details",
+            "pages": [
+              "reference/architecture",
+              "reference/algorithm",
+              "reference/dimension-reference"
+            ]
+          },
+          {
+            "group": "About",
+            "pages": [
+              "about/faq",
+              "about/credits"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "30 randomized questions across 15 psychological dimensions",
+    "27 unique personality types with humorous descriptions",
+    "Pattern-matching algorithm comparing user vectors to type archetypes",
+    "Special 'Drunk' hidden personality triggered by drinking preference question",
+    "HHHH fallback type for unusual answer patterns below 60% match",
+    "Fully client-side, no backend required",
+    "Responsive design for mobile and desktop",
+    "Result page with poster image, match percentage, and dimension breakdown"
+  ],
+  "publicApiSurface": [
+    "15 dimensions: S1, S2, S3, E1, E2, E3, A1, A2, A3, Ac1, Ac2, Ac3, So1, So2, So3",
+    "27 personality type codes: CTRL, ATM-er, Dior-s, BOSS, THAN-K, OH-NO, GOGO, SEXY, LOVE-R, MUM, FAKE, OJBK, MALO, JOKE-R, WOC!, THIN-K, SHIT, ZZZZ, POOR, MONK, IMSB, SOLO, FUCK, DEAD, IMFW, HHHH, DRUNK",
+    "computeResult() — scores answers and returns best-matching personality type",
+    "startTest(preview) — shuffles questions and begins the test flow",
+    "renderResult() — computes and renders the personality result screen",
+    "sumToLevel(score) — converts raw dimension score to L/M/H level",
+    "getDrunkTriggered() — checks if the hidden DRUNK type should be activated"
+  ]
+}

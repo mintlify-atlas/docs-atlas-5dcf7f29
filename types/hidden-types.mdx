@@ -1,0 +1,114 @@
+---
+title: "Hidden Types: HHHH and DRUNK Explained"
+description: "How HHHH (傻乐者) and DRUNK (酒鬼) work — the two SBTI types outside the normal scoring system: one system fallback, one buried easter egg."
+---
+
+Two SBTI types cannot be reached through normal scoring. They don't have pattern vectors in the `NORMAL_TYPES` library and are never candidates in the standard matching algorithm. Instead, each is triggered by a specific condition that overrides — or bypasses — the usual result. Understanding them requires understanding how the rest of the system works first.
+
+## How the normal scoring system works
+
+The test measures 15 dimensions across five model groups (self, emotion, attitude, action drive, social). Each dimension gets a raw score from two questions, which collapses to a level: **L** (low, ≤3), **M** (medium, =4), or **H** (high, ≥5). That produces a 15-character pattern like `HHL-HMH-MMH-HHM-LHH`.
+
+The algorithm then compares your pattern to 25 reference patterns in `NORMAL_TYPES` — one per regular type — and finds the closest match by vector distance. The result is expressed as a **similarity percentage**: 100% means your pattern is identical to the reference; lower values mean more distance.
+
+**The 60% threshold is the gate for hidden types.** If your best match is below 60% similarity, the normal result is discarded.
+
+---
+
+## HHHH — 傻乐者
+
+> "哈哈哈哈哈哈。"
+
+HHHH is the system's fallback. It has no pattern vector of its own — it is not a type that scores *higher* than anything else, it is the type assigned when nothing else scores *high enough*.
+
+<AccordionGroup>
+  <Accordion title="When it triggers">
+    After all 25 normal types are ranked by pattern distance, the algorithm checks: is the winner's similarity score at least 60%? If yes, that type is your result. If no — if the closest match in the entire library is still below 60% — the algorithm discards that result entirely and assigns HHHH instead.
+
+    The system message displayed with HHHH reads: "标准人格库最高匹配仅 X%" and "标准人格库对你的脑回路集体罢工了" — the standard type library has collectively gone on strike against your brain circuitry.
+  </Accordion>
+  <Accordion title="What getting HHHH actually means">
+    It means your 15-dimension profile does not resemble any of the 25 reference patterns closely enough to call a match. This can happen several ways:
+
+    - Your scores land predominantly in the **M** (medium) range, making your vector equidistant from multiple extremes. Medium-heavy profiles are structurally hard to match because most reference patterns are built from sharper H/L contrasts.
+    - Your profile is internally contradictory in ways the reference library didn't anticipate — for example, very high self-direction combined with very low action motivation.
+    - Your answers include specific unusual combinations in areas the test's question design did not weight toward any particular type.
+
+    The source is honest: "作者设置人格时没有考虑全面，因此才会出现这样的状况" — the author did not account for all possible brain circuitries, and HHHH is the result of that gap.
+  </Accordion>
+  <Accordion title="The HHHH description">
+    The type's description in the source is almost entirely composed of "哈哈哈哈哈哈" (laughter), culminating in: "笑着笑着，我便哭了出来。怎么会有人的脑回路这么新奇。" — laughing and laughing, I started crying. How can anyone's brain circuitry be this novel.
+
+    HHHH has no defined traits because its defining characteristic is the absence of a definable match. If you receive HHHH, you can use the 15-dimension breakdown shown in your results to do your own unofficial analysis — the source explicitly suggests this as the substitute for a proper type description.
+  </Accordion>
+  <Accordion title="Can you aim for HHHH?">
+    Not reliably. You cannot predict in advance which answer combinations will produce a sub-60% best match, because that depends on the distance structure of all 25 reference patterns simultaneously. Deliberately answering all middle options would increase your chances of a medium-heavy profile, but the result is not guaranteed. And since the test is shuffled each run, the question order cannot be used to calibrate toward any particular outcome.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  If you receive HHHH, the result screen shows the kicker "系统强制兜底" (system forced fallback) and the badge "标准人格库最高匹配仅 X%". Your 15-dimension scores are still displayed in full, and the source recommends using them for self-assessment.
+</Note>
+
+---
+
+## DRUNK — 酒鬼
+
+> "烈酒烧喉，不得不醉。"
+
+DRUNK is a hidden easter egg, not a fallback. It is deliberately placed in the test and requires a specific two-step answer sequence to unlock. When triggered, it completely overrides the normal scoring result — your pattern-matched type is computed but never shown as the primary result.
+
+<AccordionGroup>
+  <Accordion title="How the drink gate works">
+    The test contains a special question inserted at a random position among the regular questions: **"您平时有什么爱好？"** (What are your hobbies?), with four options:
+
+    1. 吃喝拉撒 (eating, drinking, basic living)
+    2. 艺术爱好 (artistic hobbies)
+    3. **饮酒** (drinking alcohol) ← the trigger option
+    4. 健身 (fitness)
+
+    If you select option 3 (饮酒), a follow-up question appears immediately: **"您对饮酒的态度是？"** (What is your attitude toward drinking?), with two options:
+
+    1. 小酌怡情，喝不了太多。(Moderate drinking, a little is fine.)
+    2. **我习惯将白酒灌在保温杯，当白开水喝，酒精令我信服。** (I fill a thermos with baijiu and drink it as water; alcohol has my complete trust.) ← the trigger option
+
+    Selecting option 2 on the follow-up sets the `DRUNK` flag. When the test is submitted, the algorithm detects this flag first, before any pattern matching, and routes directly to the DRUNK result.
+  </Accordion>
+  <Accordion title="What the result looks like">
+    The result screen shows:
+    - Kicker: "隐藏人格已激活" (hidden type activated)
+    - Badge: "匹配度 100% · 酒精异常因子已接管" (100% match · alcohol anomaly factor has taken over)
+    - Sub-text: "乙醇亲和性过强，系统已直接跳过常规人格审判。" (Ethanol affinity too high; the system has skipped normal personality judgment entirely.)
+
+    Your underlying normal-type result is still computed — it is stored as `secondaryType` — but it is not displayed as the main result. The DRUNK description appears instead.
+  </Accordion>
+  <Accordion title="The DRUNK description">
+    The type's description is a portrait of someone for whom alcohol has become a primary organizing force: the baijiu in the thermos, the dinner-table eloquence, the bathroom floor regret, the morning headache "like a split walnut," and the gradual recognition that the person who was holding court last night has become, definitively, an alcoholic.
+
+    The source notes that the test was originally created to persuade a friend to stop drinking. DRUNK is the result of that original motivation becoming a hidden type.
+  </Accordion>
+  <Accordion title="What selecting DRUNK says about the test-taker">
+    Nothing diagnostic. The drink gate is a comedy bit and a piece of authorial biography, not a measurement instrument. The source is explicit: "隐藏人格和傻乐兜底都属于作者故意埋的损招" — the hidden type and the HHHH fallback are intentional mischief buried by the author. Receiving DRUNK means you either actually have the referenced drinking habits, or you were curious enough to explore the options, or you were testing the system's edges.
+
+    Either way, the fun note on the result screen for DRUNK reads: "本测试仅供娱乐。隐藏人格和傻乐兜底都属于作者故意埋的损招，请勿把它当成医学、心理学、相学、命理学或灵异学依据。"
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Comparison
+
+| | HHHH | DRUNK |
+|---|---|---|
+| **Type in library** | Yes (desc only, no pattern) | Yes (desc only, no pattern) |
+| **Pattern vector** | None — not in `NORMAL_TYPES` | None — not in `NORMAL_TYPES` |
+| **Trigger condition** | Best normal match < 60% similarity | hobby = drinking + confirm baijiu-as-water answer |
+| **Overrides normal result** | Yes — discards it | Yes — keeps it as secondary but hides it |
+| **Intentional** | Fallback for edge cases | Deliberate easter egg |
+| **Result kicker** | 系统强制兜底 | 隐藏人格已激活 |
+| **Match badge** | Highest match only X% | 100% · 酒精异常因子已接管 |
+| **Author's note** | "怎么会有人的脑回路这么新奇" | Created to persuade a friend to stop drinking |
+
+<Note>
+  Both types are documented in `TYPE_LIBRARY` in the source, but neither appears in `NORMAL_TYPES`. They are unreachable by the scoring algorithm's pattern-matching loop and can only be reached through the conditional logic that runs before (DRUNK) or after (HHHH) that loop.
+</Note>

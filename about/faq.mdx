@@ -1,0 +1,70 @@
+---
+title: "Frequently asked questions about SBTI 人格测试"
+description: "Common questions about SBTI's accuracy, privacy, sharing results, special types, and what to do when the test site is unavailable from mainland China."
+---
+
+SBTI is designed to be fun, not clinical. Most questions about the test come down to two things: what the results actually mean and how the test works under the hood. This page covers the most common ones.
+
+<AccordionGroup>
+  <Accordion title="Is SBTI scientifically accurate?">
+    No. SBTI is a pure entertainment project. The author explicitly states in the source that the test cannot perfectly balance humor and professional accuracy, and that some type descriptions are intentionally vague or even wrong. Do not use your result as a basis for medical, psychological, hiring, relationship, or any other real-world decision.
+  </Accordion>
+
+  <Accordion title="How is SBTI different from MBTI?">
+    SBTI differs from MBTI in several ways:
+
+    - **27 types vs. 16** — SBTI has 25 standard types plus two special types (DRUNK and HHHH).
+    - **15 dimensions vs. 4** — SBTI scores you across four models: Self (S1–S3), Emotional (E1–E3), Attitude (A1–A3), and Action (Ac1–Ac3, So1–So3).
+    - **Humorous Chinese names** — every type has a short English code and a Chinese nickname (e.g., CTRL 拿捏者, SHIT 愤世者).
+    - **Not meant for professional use** — SBTI makes no claim to clinical validity and is intentionally irreverent.
+  </Accordion>
+
+  <Accordion title="My result doesn't feel right — what should I do?">
+    Retake the test. Each time you start, the 30 regular questions are reshuffled into a new random order. Different question sequences can influence how you respond, so your result may vary across attempts. Click **重新测试** on the results page to begin again.
+  </Accordion>
+
+  <Accordion title="Does the test save my data?">
+    No. SBTI is entirely client-side. There are no cookies, no user accounts, no analytics, and no server receiving your answers. Everything runs in your browser and disappears when you close or navigate away from the page. The mirror at sbti.unun.dev is a static frontend with no backend.
+  </Accordion>
+
+  <Accordion title="Can I share my result?">
+    There is no shareable link — results are not saved anywhere. To share your type, take a screenshot of the results page or note your type code (e.g., `SHIT`, `CTRL`, `GOGO`). You can then look up the description on the [types overview](/types/overview) page.
+  </Accordion>
+
+  <Accordion title="What if I get HHHH?">
+    HHHH (傻乐者) is the fallback type. The system assigns it when your best-matching standard type scores below 60% similarity. It means your 15-dimension profile did not closely resemble any of the 25 normal types — not that anything is wrong with you.
+
+    To get more insight, look at your individual dimension scores (L, M, or H for each of the 15 dimensions shown on the results page). Those scores are always meaningful regardless of which top-level type you receive.
+
+    <Note>
+      The author acknowledges HHHH exists because the type library does not cover every possible dimension combination. It is described in the source as a deliberate fallback, not a meaningful personality category.
+    </Note>
+  </Accordion>
+
+  <Accordion title="What is the DRUNK type, and how do I get it?">
+    DRUNK (酒鬼) is a hidden easter egg type. It was added because SBTI was originally created to advise a friend who drank heavily.
+
+    To unlock it, you must pass through a two-step gate hidden inside the question list:
+
+    1. When asked about your hobbies, select **饮酒** (drinking alcohol).
+    2. A follow-up question appears asking about your attitude toward drinking. Select the option describing drinking strong liquor from a thermos as a daily habit.
+
+    If you answer that second question with the heavy-drinking option, the system bypasses normal scoring entirely and returns DRUNK at 100% match, regardless of your other answers.
+  </Accordion>
+
+  <Accordion title="Can I retake the test?">
+    Yes, as many times as you want. Click **重新测试** (Retake test) on the results page. All 30 regular questions will be re-randomized into a new order, and your previous answers are cleared. There is no limit on retakes.
+  </Accordion>
+
+  <Accordion title="Why is my match percentage low?">
+    Match percentage is calculated from the vector distance between your 15 L/M/H dimension scores and each type's reference pattern. A lower percentage means your profile is spread more evenly across multiple types rather than clustering tightly around one.
+
+    A result of 60% or above is still considered a valid match and is displayed as your primary type. Only if the best match falls below 60% does the system fall back to HHHH. Even at 60%, the type description is relevant — check your individual dimension scores for the most precise picture.
+  </Accordion>
+
+  <Accordion title="The site is unavailable in China — what happened?">
+    Starting around April 10, the mirror site at sbti.unun.dev became gradually inaccessible from mainland China due to network-level issues unrelated to the site itself. The site has no backend and uses Cloudflare, so the problem is external.
+
+    The mirror operator has stated they will not attempt to circumvent this, as doing so could make things worse. If you need access, the full source code is available at [github.com/UnluckyNinja/SBTI-test](https://github.com/UnluckyNinja/SBTI-test) — you can download the single `index.html` file and open it directly in any browser, with no server required.
+  </Accordion>
+</AccordionGroup>

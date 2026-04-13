@@ -1,0 +1,154 @@
+---
+title: "How SBTI Works — Dimensions, Scoring, and Type Matching"
+description: "A full walkthrough of SBTI's 5 psychological models, 15 dimensions, three-level scoring, pattern vector, and how your answers resolve to one of 27 types."
+---
+
+When you submit your answers, SBTI runs a multi-step algorithm entirely in your browser. Your 30 question responses are aggregated into 15 dimension scores, each converted to a level (L, M, or H), assembled into a 15-character pattern vector, and then compared against 25 reference patterns to find the closest match. Two special types — DRUNK and HHHH — can override this process under specific conditions.
+
+## The five psychological models
+
+SBTI groups its 15 dimensions into five models. Each model contains three dimensions, and each dimension is measured by two questions.
+
+<AccordionGroup>
+  <Accordion title="自我模型 (Self Model)" icon="person" defaultOpen={false}>
+    Covers how you perceive and value yourself.
+
+    | Code | Dimension name | What it measures |
+    |------|----------------|------------------|
+    | S1 | 自尊自信 | Self-esteem and confidence |
+    | S2 | 自我清晰度 | How clearly you know yourself |
+    | S3 | 核心价值 | Whether ambition and external values drive you |
+  </Accordion>
+  <Accordion title="情感模型 (Emotional Model)" icon="heart" defaultOpen={false}>
+    Covers how you engage with relationships and attachment.
+
+    | Code | Dimension name | What it measures |
+    |------|----------------|------------------|
+    | E1 | 依恋安全感 | Attachment security in relationships |
+    | E2 | 情感投入度 | Depth of emotional investment |
+    | E3 | 边界与依赖 | Preference for independence vs. closeness |
+  </Accordion>
+  <Accordion title="态度模型 (Attitude Model)" icon="globe" defaultOpen={false}>
+    Covers your worldview and relationship with rules and meaning.
+
+    | Code | Dimension name | What it measures |
+    |------|----------------|------------------|
+    | A1 | 世界观倾向 | Trust vs. suspicion toward people and the world |
+    | A2 | 规则与灵活度 | Rule-following vs. flexibility |
+    | A3 | 人生意义感 | Sense of purpose and direction |
+  </Accordion>
+  <Accordion title="行动驱力模型 (Action Drive Model)" icon="bolt" defaultOpen={false}>
+    Covers how you are motivated to act and execute.
+
+    | Code | Dimension name | What it measures |
+    |------|----------------|------------------|
+    | Ac1 | 动机导向 | Achievement-seeking vs. risk-avoidance |
+    | Ac2 | 决策风格 | Decisiveness vs. deliberation |
+    | Ac3 | 执行模式 | Proactive execution vs. deadline-driven |
+  </Accordion>
+  <Accordion title="社交模型 (Social Model)" icon="users" defaultOpen={false}>
+    Covers how you initiate and maintain social relationships.
+
+    | Code | Dimension name | What it measures |
+    |------|----------------|------------------|
+    | So1 | 社交主动性 | Social initiative and openness to new people |
+    | So2 | 人际边界感 | Preference for close fusion vs. maintained distance |
+    | So3 | 表达与真实度 | Directness vs. situational self-adaptation |
+  </Accordion>
+</AccordionGroup>
+
+## The three-answer scoring system
+
+Every standard question offers exactly three options. Each option is assigned a fixed numeric value: 1, 2, or 3. Higher values do not universally mean "more" of a trait — the direction depends on what the dimension measures. Some questions reverse the scale.
+
+Because each dimension is covered by exactly two questions, the raw score for any dimension ranges from **2** (both answers scored 1) to **6** (both answers scored 3).
+
+## Raw score to level conversion
+
+The raw score for each dimension is converted to one of three levels using fixed thresholds:
+
+| Raw score | Level | Label |
+|-----------|-------|-------|
+| 2 or 3 | L | Low |
+| 4 | M | Medium |
+| 5 or 6 | H | High |
+
+<Tip>
+  A single "middle" answer (value 2) on both questions in a dimension produces a raw score of 4, which maps to M. A mix of 1 and 3 also produces 4 → M, so M does not always mean "neutral preference" — it can also reflect internal tension between two extremes.
+</Tip>
+
+## The pattern vector
+
+After all 15 dimensions are converted to levels, they are assembled in a fixed order into a 15-character pattern string:
+
+```
+S1 S2 S3 - E1 E2 E3 - A1 A2 A3 - Ac1 Ac2 Ac3 - So1 So2 So3
+```
+
+For example, the CTRL（拿捏者）reference pattern is:
+
+```
+HHH-HMH-MHH-HHH-MHM
+```
+
+Your result produces a pattern in the same format, such as `MHL-HMH-LMH-MMH-LHL`.
+
+## Type matching by vector distance
+
+Your 15-character pattern is compared against the 25 standard type reference patterns. The comparison works as follows:
+
+<Steps>
+  <Step title="Convert levels to numbers">
+    Each level is mapped to a numeric value: L → 1, M → 2, H → 3. Both your vector and each reference pattern are converted this way.
+  </Step>
+  <Step title="Compute absolute distance">
+    For each of the 15 positions, the algorithm computes the absolute difference between your value and the reference type's value. These 15 differences are summed to produce a total distance. The minimum possible distance is 0 (perfect match); the maximum is 30 (every dimension is at the opposite extreme).
+  </Step>
+  <Step title="Compute similarity percentage">
+    Similarity is calculated as `max(0, round((1 - distance / 30) × 100))`. A distance of 0 gives 100%; a distance of 30 gives 0%.
+  </Step>
+  <Step title="Count exact dimension matches">
+    The algorithm also counts how many of the 15 dimensions match exactly (difference = 0). This is used as a tiebreaker when two types have equal total distance.
+  </Step>
+  <Step title="Select the best match">
+    Types are ranked first by lowest distance, then by most exact matches, then by highest similarity. The top-ranked type becomes your primary result.
+  </Step>
+</Steps>
+
+The result page shows your match percentage and the count of exact dimension hits (e.g., "匹配度 87% · 精准命中 11/15 维").
+
+## Special type cases
+
+Two types can override the standard matching process entirely.
+
+### DRUNK（酒鬼）
+
+DRUNK is a hidden type triggered by a two-step condition in the drink gate question sequence:
+
+1. You select **"饮酒" (drinking)** when asked about your hobbies (this reveals a second follow-up question).
+2. On the follow-up, you select the option indicating heavy drinking — "我习惯将白酒灌在保温杯，当白开水喝" (I habitually pour baijiu into a thermos and drink it like water).
+
+When both conditions are met, DRUNK is assigned with 100% match regardless of your dimension scores. The standard best-match type is still computed and stored as a secondary result, but DRUNK takes precedence.
+
+<Info>
+  This mechanic is the original purpose of the test. SBTI was created specifically to convince a friend who drinks heavily to stop. DRUNK is the author's way of delivering that message directly.
+</Info>
+
+### HHHH（傻乐者）
+
+HHHH is a fallback type. If your best standard match has a similarity score below **60%**, the algorithm determines that none of the 25 reference patterns is close enough to describe you. HHHH is then assigned instead, with a note that the standard type library could not find a match.
+
+<Note>
+  HHHH is not a real personality archetype — it is an intentional joke by the author for edge cases where the algorithm cannot place you. The result page says as much. If you receive HHHH, check the dimension breakdown for a manual reading of your scores.
+</Note>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Dimensions reference" icon="chart-bar" href="/dimensions">
+    Full descriptions of all 15 dimensions and what L, M, and H mean for each one.
+  </Card>
+  <Card title="Scoring details" icon="calculator" href="/scoring">
+    More on how question values are assigned and how the distance formula works end-to-end.
+  </Card>
+</CardGroup>

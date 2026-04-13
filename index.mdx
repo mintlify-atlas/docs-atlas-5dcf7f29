@@ -1,97 +1,67 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "SBTI 人格测试: The Fun Alternative to MBTI"
+description: "SBTI is a humorous Chinese-language personality test with 27 unique types across 15 psychological dimensions. Discover your type in minutes."
 ---
 
-## Setting up
+SBTI 人格测试 (SBTI Personality Test) is a lighthearted, browser-based personality assessment that classifies you into one of 27 uniquely named types — from **CTRL（拿捏者）** to **DEAD（死者）** — using a 15-dimension psychological model. Created as a fun, irreverent alternative to MBTI, SBTI runs entirely in your browser with no account or backend required.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="What is SBTI?" icon="circle-info" href="/introduction">
+    Learn what SBTI is, why it was created, and what makes it different from MBTI.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="How it works" icon="gears" href="/how-it-works">
+    Understand the 15-dimension model and how your answers map to a personality type.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Take the test" icon="play" href="/taking-the-test">
+    Step-by-step guide to completing the test and reading your results.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="All 27 types" icon="users" href="/types/overview">
+    Browse every personality type, their Chinese names, and key traits.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## How the test works
 
-Everything you need to create world-class documentation.
+SBTI asks you 30 randomized questions (plus one hidden special question) covering four psychological models. Your answers are scored across 15 dimensions, and the result is matched to the closest of 27 personality archetypes.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Steps>
+  <Step title="Open the test">
+    Visit [sbti.unun.dev](https://sbti.unun.dev) and click **开始测试** (Start Test).
+  </Step>
+  <Step title="Answer all questions">
+    Work through 30–31 questions. Each question is randomly ordered. You must answer every question before submitting.
+  </Step>
+  <Step title="Submit your answers">
+    Click **提交并查看结果** (Submit and View Results). The scoring runs instantly in your browser.
+  </Step>
+  <Step title="Read your result">
+    Your primary personality type, match percentage, and a breakdown of all 15 dimension scores are shown on the results page.
+  </Step>
+</Steps>
 
-## Need inspiration?
+## Explore the documentation
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={2}>
+  <Card title="15 dimensions explained" icon="chart-bar" href="/dimensions">
+    Deep dive into the Self, Emotional, Attitude, and Action models that underpin SBTI.
+  </Card>
+  <Card title="Scoring & matching" icon="calculator" href="/scoring">
+    Learn how raw scores become L/M/H levels and how types are matched by vector distance.
+  </Card>
+  <Card title="High-performer types" icon="trophy" href="/types/high-performers">
+    Explore types like CTRL, BOSS, GOGO, and THIN-K.
+  </Card>
+  <Card title="Hidden & special types" icon="ghost" href="/types/hidden-types">
+    Discover DRUNK, HHHH, and the conditions that unlock them.
+  </Card>
+  <Card title="Algorithm reference" icon="code" href="/reference/algorithm">
+    Technical breakdown of the pattern-matching algorithm used to score results.
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/about/faq">
+    Answers to common questions about accuracy, privacy, and sharing results.
+  </Card>
+</CardGroup>
+
+<Note>
+  SBTI is for entertainment only. Don't use it as a basis for medical, psychological, hiring, or life decisions. The author says so too.
+</Note>

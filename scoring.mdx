@@ -1,0 +1,162 @@
+---
+title: "How SBTI scores answers and matches personality types"
+description: "How SBTI turns your answers into a personality type: raw scores, L/M/H thresholds, pattern encoding, vector distance matching, and special-case overrides."
+---
+
+All SBTI scoring happens in the browser at the moment you click submit. There is no server involved. This page explains every step of the pipeline, from your individual answers through to the final type assignment.
+
+## Step 1 — Raw score per dimension
+
+Each of the 15 dimensions is covered by exactly **two questions**. Every answer carries a numeric value of 1, 2, or 3 (corresponding to options A, B, and C in most questions, though a small number of questions have reversed or different mappings — the values are fixed in the source and independent of label order).
+
+The raw score for a dimension is the **sum** of its two question values:
+
+| Possible answers | Min raw score | Max raw score |
+|---|---|---|
+| Both answers = 1 | 2 | — |
+| Both answers = 3 | — | 6 |
+| One answer each | 2 | 6 |
+
+The drink gate questions are excluded from dimension scoring entirely.
+
+## Step 2 — Converting raw scores to levels (sumToLevel)
+
+Each raw score maps to one of three levels:
+
+| Raw score | Level |
+|---|---|
+| 2 or 3 | **L** (Low) |
+| 4 | **M** (Mid) |
+| 5 or 6 | **H** (High) |
+
+In code:
+
+```javascript scoring logic
+function sumToLevel(score) {
+  if (score <= 3) return 'L';
+  if (score === 4) return 'M';
+  return 'H';   // score >= 5
+}
+```
+
+After this step you have a **15-element level vector**, one entry per dimension in the fixed order:
+
+```
+S1, S2, S3, E1, E2, E3, A1, A2, A3, Ac1, Ac2, Ac3, So1, So2, So3
+```
+
+## Step 3 — Pattern encoding
+
+Each personality type has a **pattern string** that encodes its ideal level vector. The 15 levels are written as a sequence of L, M, and H characters, grouped by model with hyphens for readability:
+
+```
+S1 S2 S3 - E1 E2 E3 - A1 A2 A3 - Ac1 Ac2 Ac3 - So1 So2 So3
+ H  H  H  -  H  M  H  -  M  H  H  -  H   H   H  -  M   H   M
+```
+
+Example: CTRL's pattern is `HHH-HMH-MHH-HHH-MHM`.
+
+The hyphens are stripped before arithmetic. The resulting character array is converted to a numeric vector using the same mapping as your own levels:
+
+| Symbol | Numeric value |
+|---|---|
+| L | 1 |
+| M | 2 |
+| H | 3 |
+
+## Step 4 — Vector distance and similarity
+
+Your 15-element numeric vector is compared against every normal type's numeric vector. For each dimension the algorithm takes the **absolute difference** of the two numeric values and sums all 15 differences to produce a `distance`:
+
+```javascript distance calculation
+let distance = 0;
+let exact = 0;
+for (let i = 0; i < 15; i++) {
+  const diff = Math.abs(userVector[i] - typeVector[i]);
+  distance += diff;
+  if (diff === 0) exact += 1;   // exact dimension match
+}
+```
+
+The maximum possible distance is 30 (all 15 dimensions mismatched by 2 steps, i.e., every L vs H or H vs L). Similarity is then calculated as:
+
+```javascript similarity formula
+const similarity = Math.max(0, Math.round((1 - distance / 30) * 100));
+```
+
+This gives a percentage between 0 and 100. A distance of 0 means 100% similarity; a distance of 30 means 0%.
+
+## Step 5 — Type selection
+
+All 25 normal types are ranked using a three-level tie-break:
+
+1. **Lowest distance** wins.
+2. If two types share the same distance, the one with more **exact dimension matches** wins.
+3. If both distance and exact matches are equal, the one with the higher **similarity** percentage wins.
+
+The top-ranked type becomes `bestNormal`.
+
+## Special-case overrides
+
+Two conditions can override the normal type assignment:
+
+<CardGroup cols={2}>
+  <Card title="DRUNK — drink gate trigger" icon="wine-glass">
+    If you selected **饮酒** on the hobby question and then chose option B ("I fill a thermos with baijiu and drink it like water") on the follow-up, the **DRUNK 酒鬼** type is assigned unconditionally, regardless of dimension scores. The badge reads "匹配度 100% · 酒精异常因子已接管". Your `bestNormal` result is still computed and stored but is displayed as a secondary type.
+  </Card>
+  <Card title="HHHH — low-similarity fallback" icon="circle-question">
+    If `bestNormal.similarity` is **below 60%**, the system cannot confidently assign any normal type. The **HHHH 傻乐者** fallback is forced instead. The badge displays the actual highest similarity to indicate why the fallback triggered.
+  </Card>
+</CardGroup>
+
+<Note>
+  DRUNK takes precedence over the HHHH fallback. If both conditions are true (the drink gate was triggered and the best normal similarity is also below 60%), you receive DRUNK, not HHHH.
+</Note>
+
+## Worked example
+
+Suppose you answer every question in the lowest-value option (all 1s). Each dimension's raw score is 1 + 1 = 2, which maps to **L**. Your level vector is:
+
+```
+S1=L, S2=L, S3=L, E1=L, E2=L, E3=L, A1=L, A2=L, A3=L, Ac1=L, Ac2=L, Ac3=L, So1=L, So2=L, So3=L
+```
+
+Numeric vector: `[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]`
+
+Now compare against DEAD, whose pattern is `LLL-LLM-LML-LLL-LHM`:
+
+```
+Parsed numeric vector: [1, 1, 1,  1, 1, 2,  1, 2, 1,  1, 1, 1,  1, 3, 2]
+```
+
+Per-dimension differences:
+
+| Dim | User | DEAD | |diff| |
+|---|---|---|---|
+| S1 | 1 | 1 | 0 |
+| S2 | 1 | 1 | 0 |
+| S3 | 1 | 1 | 0 |
+| E1 | 1 | 1 | 0 |
+| E2 | 1 | 1 | 0 |
+| E3 | 1 | 2 | 1 |
+| A1 | 1 | 1 | 0 |
+| A2 | 1 | 2 | 1 |
+| A3 | 1 | 1 | 0 |
+| Ac1 | 1 | 1 | 0 |
+| Ac2 | 1 | 1 | 0 |
+| Ac3 | 1 | 1 | 0 |
+| So1 | 1 | 1 | 0 |
+| So2 | 1 | 3 | 2 |
+| So3 | 1 | 2 | 1 |
+
+Total distance = 0+0+0+0+0+1+0+1+0+0+0+0+0+2+1 = **5**
+
+Similarity = `max(0, round((1 - 5/30) * 100))` = `round(83.33...)` = **83%**
+
+Exact matches = 11 (the 11 dimensions with difference 0).
+
+This is compared against all other types. If DEAD has the lowest distance across the full type library for this answer pattern, DEAD is assigned. Since 83% ≥ 60%, the HHHH fallback does not trigger.
+
+<Tip>
+  Because the maximum inter-level gap is 2 (L=1 to H=3) and there are 15 dimensions, the worst possible distance is 30. Practically, a distance of 5–10 typically yields similarity values in the 67–83% range, which is enough to avoid the HHHH fallback.
+</Tip>

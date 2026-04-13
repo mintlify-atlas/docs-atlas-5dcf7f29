@@ -1,0 +1,158 @@
+---
+title: 'Architecture: single-file, zero-dependency design'
+description: 'SBTI 人格测试 lives entirely in one HTML file. No build step, no npm packages, no server — just a browser and ~1763 lines of vanilla JavaScript.'
+---
+
+The entire SBTI 人格测试 application is a single `index.html` file (~1763 lines). It bundles HTML structure, CSS styling, all question data, all personality-type definitions, and the scoring algorithm in one place. There are no external JavaScript frameworks, no npm packages, and no network requests at runtime. Opening the file in any modern browser is all it takes to run the test.
+
+## Three-screen state machine
+
+The UI has exactly three screens. Each screen maps to a `<section>` element with a unique `id`:
+
+| Screen ID | Purpose |
+|-----------|---------|
+| `#intro`  | Landing page with the start button |
+| `#test`   | Question list with progress bar and submit button |
+| `#result` | Personality type result, poster image, and 15-dimension breakdown |
+
+Only one screen is visible at any time. Visibility is controlled by the `.active` CSS class:
+
+```css style
+.screen { display: none; }
+.screen.active { display: block; }
+```
+
+The `showScreen()` function toggles `.active` on every screen element and scrolls the viewport back to the top:
+
+```javascript index.html
+function showScreen(name) {
+  Object.entries(screens).forEach(([key, el]) => {
+    el.classList.toggle('active', key === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+```
+
+Transitions between screens follow a single linear path: `#intro` → `#test` → `#result`, with buttons available to navigate back to `#intro` at any point.
+
+## Application state
+
+All mutable state is stored in a single plain object named `app`:
+
+```javascript index.html
+const app = {
+  shuffledQuestions: [],  // ordered question list for the current session
+  answers: {},            // keyed by question id, values are numeric option values
+  previewMode: false      // when true, dimension names are shown next to each question
+};
+```
+
+Because there is no router, no reactive framework, and no persistent storage, resetting state is as simple as re-assigning `app.answers = {}` and re-shuffling `app.shuffledQuestions`. The test is fully stateless between page loads — no cookies, no `localStorage`, no `sessionStorage`.
+
+## Data structures
+
+All data is declared as `const` literals in the `<script>` block. There are five primary data structures.
+
+### `dimensionMeta`
+
+An object keyed by dimension code. Each entry carries the display name and the psychological model the dimension belongs to:
+
+```javascript index.html
+const dimensionMeta = {
+  S1: { name: 'S1 自尊自信', model: '自我模型' },
+  S2: { name: 'S2 自我清晰度', model: '自我模型' },
+  S3: { name: 'S3 核心价值', model: '自我模型' },
+  E1: { name: 'E1 依恋安全感', model: '情感模型' },
+  // ... 11 more dimensions
+};
+```
+
+### `questions`
+
+An array of 30 question objects. Each question targets one dimension and provides three answer options:
+
+```javascript index.html
+{
+  id: 'q2', dim: 'S1',
+  text: '我不够好，周围的人都比我优秀',
+  options: [
+    { label: '确实', value: 1 },
+    { label: '有时', value: 2 },
+    { label: '不是', value: 3 }
+  ]
+}
+```
+
+Every regular question contributes a `value` of 1, 2, or 3 to its dimension's raw score.
+
+### `specialQuestions`
+
+An array of two special question objects that sit outside the regular dimension scoring. The first (`drink_gate_q1`) is always inserted at a random position. The second (`drink_gate_q2`) is only shown when the user selects option 3 ("饮酒") in `drink_gate_q1`:
+
+```javascript index.html
+{ id: 'drink_gate_q1', special: true, kind: 'drink_gate', ... }
+{ id: 'drink_gate_q2', special: true, kind: 'drink_trigger', ... }
+```
+
+`drink_gate_q2` is the sole trigger for the DRUNK hidden type.
+
+### `TYPE_LIBRARY`
+
+An object keyed by type code. Each entry holds the code, Chinese name, a one-line intro, and a full description paragraph:
+
+```javascript index.html
+"CTRL": {
+  "code": "CTRL",
+  "cn": "拿捏者",
+  "intro": "怎么样，被我拿捏了吧？",
+  "desc": "..."
+}
+```
+
+The library contains 27 entries: 25 regular types, plus `HHHH` (the low-similarity fallback) and `DRUNK` (the hidden type).
+
+### `NORMAL_TYPES` and `DIM_EXPLANATIONS`
+
+`NORMAL_TYPES` is an array of 25 objects pairing a type code with a 15-character pattern string used for similarity matching:
+
+```javascript index.html
+{ "code": "CTRL", "pattern": "HHH-HMH-MHH-HHH-MHM" }
+```
+
+`DIM_EXPLANATIONS` is a nested object providing L/M/H descriptions for each of the 15 dimensions. These descriptions are displayed verbatim on the result screen's dimension breakdown:
+
+```javascript index.html
+"S1": {
+  "L": "对自己下手比别人还狠，夸你两句你都想先验明真伪。",
+  "M": "自信值随天气波动，顺风能飞，逆风先缩。",
+  "H": "心里对自己大致有数，不太会被路人一句话打散。"
+}
+```
+
+## Images
+
+Personality-type result images are stored in an `image/` directory at the same level as `index.html`. The `TYPE_IMAGES` object maps each type code to a relative path:
+
+```javascript index.html
+const TYPE_IMAGES = {
+  "CTRL": "./image/CTRL.png",
+  "Dior-s": "./image/Dior-s.jpg",
+  "JOKE-R": "./image/JOKE-R.jpg",
+  // ...
+};
+```
+
+Most images are `.png`; two (`Dior-s`, `JOKE-R`) are `.jpg`. If a type code has no entry in `TYPE_IMAGES`, the image element is hidden and the poster box receives the `.no-image` class.
+
+## Why no backend is needed
+
+Every computation the application performs — question shuffling, answer storage, raw scoring, pattern matching, and result rendering — runs entirely in the browser:
+
+- **No authentication or user accounts.** Each session is anonymous.
+- **No database.** All question and type data is embedded in the source file.
+- **No analytics requests.** No network calls are made during or after the test.
+- **No build step.** The file ships and runs as-is. CSS custom properties (variables) handle all theming.
+
+<Note>
+Because the application is stateless, refreshing the page discards all answers. There is no save or resume feature.
+</Note>
